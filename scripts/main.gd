@@ -257,6 +257,7 @@ func _build_altar() -> void:
 	statue.material_override = _mat(Color(0.09, 0.11, 0.18), 0.2)
 	statue.position.y = 2.5
 	guardian.add_child(statue)
+	guardian.visible = false
 	altar.add_child(guardian)
 	add_child(altar)
 
@@ -356,6 +357,7 @@ func _mat(color: Color, emission: float = 0.0, glow: bool = false) -> StandardMa
 
 func _build_ui() -> void:
 	hud = CanvasLayer.new()
+	hud.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(hud)
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -520,6 +522,7 @@ func _set_move(value: Vector2) -> void:
 func _start_game() -> void:
 	started = true
 	title_layer.visible = false
+	status_label.text = "Find the three ancient seals. Your shadow can help."
 	_save_game()
 
 func _toggle_pause() -> void:
@@ -690,8 +693,6 @@ func _update_hud() -> void:
 		objective_label.text = "OBJECTIVE  •  Awaken the ancient seals  %d / 3" % count
 	else:
 		objective_label.text = "OBJECTIVE  •  Reach the Eclipse Altar and interact"
-	if not shadow_mode and started and not completed and pulse_cooldown <= 0.0:
-		status_label.text = "PULSE ready  •  SHADOW companion  •  SHIFT traversal"
 
 func _save_game() -> void:
 	save_config.set_value("progress", "xp", xp)
